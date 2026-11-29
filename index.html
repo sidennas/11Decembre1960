@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مستكشفو الذاكرة: حكاية 11 ديسمبر 1960</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff3d6;--fg:#2b1d12;--card:#fff;--ac:#e8590c;--bt:#fff;--gr:#2b8a3e;--rd:#c92a2a;--bd:#f0c987;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a2b;--fg:#fff4dc;--card:#2d2945;--ac:#ffa94d;--bt:#1d1a2b;--gr:#69db7c;--rd:#ff8787;--bd:#4a4470;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1a2b;--fg:#fff4dc;--card:#2d2945;--ac:#ffa94d;--bt:#1d1a2b;--gr:#69db7c;--rd:#ff8787;--bd:#4a4470;color-scheme:dark}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:Tajawal,"Segoe UI",Tahoma,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none;touch-action:manipulation;overflow-x:hidden}
+#hud{width:min(100%,900px);display:flex;align-items:center;gap:8px;padding:6px 10px;box-sizing:border-box;flex-wrap:wrap}
+#hud h1{font-size:1rem;margin:0;flex:1 1 150px}
+#st{font-size:1.05rem;letter-spacing:1px;color:#f08c00;flex:2 1 200px;text-align:center}
+#st i{font-style:normal;opacity:.3}
+#mt{font-size:1.3rem;border:2px solid var(--bd);background:var(--card);border-radius:12px;padding:4px 10px;cursor:pointer}
+#wrap{width:min(100%,calc((100dvh - 210px)*1.6),900px);padding:0 6px;box-sizing:border-box}
+canvas{width:100%;aspect-ratio:8/5;display:block;border:4px solid var(--bd);border-radius:16px;background:#ecd29a;touch-action:none}
+#pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,52px);gap:6px;margin:8px 0;direction:ltr}
+#pad button{font-size:1.5rem;border:0;border-radius:14px;background:var(--ac);color:var(--bt);touch-action:none}
+#pad .u{grid-column:2}#pad .l{grid-row:2;grid-column:1}#pad .d{grid-row:2;grid-column:2}#pad .r{grid-row:2;grid-column:3}
+#ov{position:fixed;inset:0;background:rgba(20,10,40,.6);display:none;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;z-index:5;overflow:auto}
+#card{background:var(--card);color:var(--fg);border:4px solid var(--bd);border-radius:22px;padding:18px 20px;max-width:560px;width:100%;max-height:100%;overflow:auto;text-align:center;line-height:1.7;box-sizing:border-box}
+#card h1,#card h2,#card h3{margin:.2em 0 .4em}
+.b{font:inherit;font-size:1.2rem;font-weight:700;padding:.6em 1.4em;border:0;border-radius:14px;background:var(--ac);color:var(--bt);cursor:pointer;margin-top:8px}
+.o{display:block;width:100%;margin:8px 0;font:inherit;font-size:1.1rem;padding:.7em;border:3px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:14px;cursor:pointer}
+.o.bad{border-color:var(--rd);opacity:.6}.o.good{border-color:var(--gr);background:var(--gr);color:var(--bt)}
+#ans{min-height:52px;border:3px dashed var(--bd);border-radius:14px;padding:6px;margin:8px 0}
+.w{display:inline-block;margin:4px;font:inherit;font-size:1.15rem;padding:.4em .9em;border:2px solid var(--ac);background:var(--bg);color:var(--fg);border-radius:12px;cursor:pointer}
+#toast{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--card);color:var(--fg);border:3px solid var(--ac);border-radius:16px;padding:8px 16px;max-width:90vw;z-index:4;display:none;text-align:center;font-weight:700}
+.cert{border:6px double #d4a017;border-radius:14px;padding:12px;background:#fff9e0;color:#3b2a10;margin:10px 0}
+.cert big{display:block;font-size:1.5rem;color:#b5651d;font-weight:800}
+.cert b{font-size:1.4rem;color:#c92a2a}
+.inf{background:var(--bg);border:2px solid var(--bd);border-radius:14px;padding:8px 12px;margin:8px 0;text-align:right}
+#nm{font:inherit;font-size:1.1rem;padding:.5em;border:3px solid var(--bd);border-radius:12px;width:80%;text-align:center;background:var(--bg);color:var(--fg)}
+small{opacity:.8}
+.cert .hd{font-size:.95rem;font-weight:700;line-height:1.6;border-bottom:2px solid #d4a017;margin-bottom:8px;padding-bottom:6px}
+#wm{position:fixed;inset:0;pointer-events:none;z-index:9;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140'%3E%3Ctext x='30' y='90' font-size='26' font-family='Arial' font-weight='700' fill='%23808080' fill-opacity='.25' transform='rotate(-25 110 70)'%3ESM/1628%3C/text%3E%3C/svg%3E")}
+</style>
+</head>
+<body>
+<div id="hud"><h1 id="ttl">مستكشفو الذاكرة</h1><div id="st"></div><button id="mt" aria-label="كتم الصوت">🔊</button></div>
+<div id="wrap"><canvas id="cv" width="800" height="500"></canvas></div>
+<div id="pad"><button class="u" data-d="u">▲</button><button class="l" data-d="l">◀</button><button class="d" data-d="d">▼</button><button class="r" data-d="r">▶</button></div>
+<div id="toast"></div>
+<div id="wm" aria-hidden="true"></div>
+<div id="ov"><div id="card"></div></div>
+<script>
+const $=s=>document.querySelector(s),cv=$('#cv'),cx=cv.getContext('2d');
+let AC=null,muted=false;
+function ac(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume()}
+function snd(f,d=.15,t='sine',v=.15,w=0){if(muted)return;try{ac();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+w;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d)}catch(e){}}
+function noise(d,w=0,v=.12){if(muted)return;try{ac();const n=AC.sampleRate*d,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=v;s.buffer=b;s.connect(g);g.connect(AC.destination);s.start(AC.currentTime+w)}catch(e){}}
+const S={flip:()=>{noise(.14);noise(.1,.1,.08)},star:()=>[660,880,1320].forEach((f,i)=>snd(f,.2,'triangle',.15,i*.09)),bad:()=>snd(220,.25,'sawtooth',.07),clap:()=>{for(let i=0;i<16;i++)noise(.07,i*.1+Math.random()*.05,.15);[523,659,784,1047].forEach((f,i)=>snd(f,.3,'triangle',.15,i*.15))}};
+$('#mt').onclick=()=>{muted=!muted;$('#mt').textContent=muted?'🔇':'🔊'};
+
+const BK=[[0,0,800,100]];
+const L=[
+{n:'قاعة المكتبة',bg:0,pl:'بوابة الزمن',st:[400,440],po:[60,440],
+goal:'ابحث بين الرفوف عن بطاقة الذاكرة وعن «مفكرة 11 ديسمبر»، ثم حدّث أمينة المكتبة لتفتح بوابة الزمن.',
+ob:[...BK,[100,180,200,40],[500,180,200,40],[100,320,200,40],[500,320,200,40]],
+it:[{x:400,y:150,e:'📇',t:'📇 بطاقة ذاكرة: الذاكرة الوطنية كنز نحميه بالقراءة والتعلّم.'},{x:400,y:300,e:'📔',t:'📔 وجدتَ مفكرة 11 ديسمبر! أمينة المكتبة تنتظرك.'},{x:740,y:150,e:'📜',t:'📜 مخطوطة: الكتب تحفظ حكايات الوطن للأجيال القادمة.'}],
+np:[{x:700,y:430,e:'👩‍🏫',nm:'أمينة المكتبة',say:'أهلاً يا صديق المكتبة الصغير! وجدتَ المفكرة، وهي تحكي قصة يوم مهم جداً. أجبني لأفتح لك بوابة الزمن.',
+qs:[{q:'متى خرج الجزائريون في مظاهرات سلمية حاشدة يطالبون بالحرية والاستقلال؟',o:['11 ديسمبر 1960','5 جويلية 2000','1 جانفي 1900'],a:0,f:'صحيح! إنه يوم 11 ديسمبر 1960.'},
+{q:'أين خرج الناس في ذلك اليوم؟',o:['في شوارع المدن والأحياء الشعبية بالجزائر','داخل المكتبة فقط','فوق القمر'],a:0,f:'أحسنت! خرجوا في مدن وأحياء كثيرة من بلادنا.'}]},{x:200,y:440,e:'🧒',nm:'القارئ الصغير',say:'أنا أحب القراءة! ساعدني في مطابقة هذه المعلومات.',qs:[{q:'طابق كل عنصر مع ما يناسبه:',m:[['📅 التاريخ','11 ديسمبر 1960'],['🇩🇿 الراية','العلم الوطني'],['🕊️ الأسلوب','مظاهرات سلمية']],f:'ذاكرة ممتازة!'}]}]},
+{n:'زقاق الحي الشعبي · 11 ديسمبر 1960',bg:1,pl:'نحو الساحة',st:[400,450],po:[740,440],
+goal:'ساعد أهل الحي: اجمع اللافتة والعلم ورسالة التضامن، ثم تحدّث مع الجيران الثلاثة.',
+ob:[...BK,[150,170,120,60],[530,170,120,60],[330,300,140,60]],
+it:[{x:90,y:250,e:'🪧',t:'🪧 لافتة سلمية: «نريد الحرية والكرامة».'},{x:710,y:250,e:'F',t:'العلم الوطني رمز الفخر والوحدة 💚🤍❤️'},{x:400,y:420,e:'✉️',t:'✉️ رسالة تضامن: «معاً نحن أقوى».'}],
+np:[{x:200,y:320,e:'👨‍🍳',nm:'عمّي الخبّاز',say:'مرحباً يا بنيّ! أريد أن أكتب شعار اللافتة، لكن الكلمات اختلطت عليّ. ساعدني!',qs:[{q:'رتّب الكلمات لتكوّن الشعار:',ord:['نريد','الحرية','والكرامة','لوطننا'],f:'شعار جميل: «نريد الحرية والكرامة لوطننا»!'}]},
+{x:600,y:400,e:'👵',nm:'الجدّة خديجة',say:'يا حبيبي، سنخرج مع الجيران في مسيرة، وأريد أن أطمئن أنك تعرف الأخلاق الجميلة.',qs:[{q:'ما التصرف الصحيح في المسيرة السلمية؟',o:['نمشي معاً بهدوء ونحمل الأعلام','نتشاجر ونتدافع','نجري ونترك الصغار'],a:0,f:'بارك الله فيك! السلمية قوة.'}]},
+{x:400,y:200,e:'👦',nm:'الجار سعيد',say:'عندي لافتة واحدة، وجاري الصغير لا يملك أي لافتة…',qs:[{q:'ماذا نفعل لنتضامن مع جارنا؟',o:['نتشارك معه ما نملك','نخفي اللافتة','نتجاهله'],a:0,f:'التضامن بين الجيران يصنع الفرق!'}]},{x:80,y:400,e:'👩‍🎨',nm:'الخيّاطة مريم',say:'أخيط أعلاماً صغيرة لكل أطفال الحي. هل تعرف ألوانها؟',qs:[{q:'ما ألوان العلم الوطني الجزائري؟',o:['الأخضر والأبيض والأحمر','الأزرق والأصفر','الأسود والرمادي'],a:0,f:'رائع! وتتوسطه نجمة وهلال أحمران.'}]},{x:740,y:330,e:'👨‍🏫',nm:'المعلّم عمر',say:'أريد كتابة عبارة على رسالة التضامن، فرتّبها معي!',qs:[{q:'رتّب الكلمات:',ord:['معاً','نحن','أقوى'],f:'«معاً نحن أقوى» — عبارة جميلة!'}]}]},
+{n:'ساحة التجمع السلمي',bg:2,pl:'العودة للمكتبة',st:[400,440],po:[740,440],
+goal:'استمع إلى شهادات الأم والمعلّم والشاب والطفل (شخصيات من وحي الحكاية) لتكمل «لوحة الكرامة والحرية».',
+ob:[...BK,[300,130,200,130]],
+it:[],np:[
+{x:150,y:300,e:'👩',nm:'الأم',say:'«حملتُ علم بلادي وسِرتُ مع جاراتي، وكنّا نردّد: نريد الحرية.»',qs:[{q:'ما الذي جعل الناس أقوياء؟',o:['وحدتهم وتضامنهم','الصراخ العالي فقط','البقاء وحيدين'],a:0,f:'نعم، الوحدة قوة.'}]},
+{x:650,y:300,e:'👨‍🏫',nm:'المعلّم',say:'«علّمتُ تلاميذي أن الكلمة الصادقة والمسيرة السلمية لهما قوة كبيرة.»',qs:[{q:'كيف عبّر الناس عن مطالبهم؟',o:['سلمياً بالأعلام والهتافات','بالعنف','بالصمت والخوف'],a:0,f:'أحسنت! عبّروا بسلمية وشجاعة.'}]},
+{x:200,y:430,e:'🧑',nm:'الشاب',say:'«ساعدتُ في حمل اللافتات ومرافقة كبار السن حتى وصلوا بأمان.»',qs:[{q:'ماذا فعل الشاب في المسيرة؟',o:['ساعد غيره بشجاعة','تخلّى عن الجميع','ذهب للّعب'],a:0,f:'الشجاعة تعني أن نساعد الآخرين.'}]},
+{x:600,y:430,e:'🧒',nm:'الطفل',say:'«رأيتُ العلم يرتفع في السماء، فرفعتُ يدي فرحاً وفخراً!»',qs:[{q:'ماذا نتعلّم من الطفل؟',o:['أن نحبّ وطننا ونفتخر به','أن نخاف دائماً','أن ننسى التاريخ'],a:0,f:'حبّ الوطن يبدأ من القلب.'}]},{x:400,y:350,e:'👴',nm:'الجدّ',say:'«عشتُ أيام الأمل، وعرفتُ أن الحرية تُبنى بالوحدة.»',qs:[{q:'رتّب كلمات حكمة الجدّ:',ord:['الحرية','تُصنع','بالوحدة','والتضامن'],f:'حكمة جميلة تستحق أن نتذكرها!'}]},{x:70,y:200,e:'👧',nm:'الصحفية الصغيرة',say:'أريد أن أكتب في دفتري من فعل ماذا يوم المسيرة. ساعدني!',qs:[{q:'طابق كل شخصية بما فعلته:',m:[['الأم','حملت العلم'],['المعلّم','علّم بالكلمة الصادقة'],['الشاب','ساعد كبار السن'],['الطفل','رفع يده فرحاً']],f:'كتبتَ الحكاية بشكل صحيح!'}]}]}];
+const T=L.reduce((s,l)=>s+l.it.length+l.np.length,0);
+let lv=0,P={x:0,y:0},tgt=null,items=[],nps=[],stars=0,busy=true,keys={},dp={},tm=0,mov=0,wt=0,tt;
+const ov=$('#ov'),card=$('#card');
+function show(h){card.innerHTML=h;ov.style.display='flex';card.scrollTop=0}
+function hide(){ov.style.display='none'}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',3200)}
+function hud(){$('#st').innerHTML=Array.from({length:T},(_,i)=>i<stars?'★':'<i>★</i>').join('');$('#ttl').textContent='📖 '+L[lv].n}
+function msg(h,t,b,cb){show(`<h2>${h}</h2><p>${t}</p><button class="b" id="ok">${b}</button>`);$('#ok').onclick=()=>{S.flip();hide();cb&&cb()}}
+function load(i){lv=i;const l=L[i];items=l.it.map(o=>({...o,d:0}));nps=l.np.map(o=>({...o,d:0}));[P.x,P.y]=l.st;tgt=null;busy=true;hud();msg('المرحلة '+(i+1)+': '+l.n,l.goal,'هيا نبدأ ▶',()=>busy=false)}
+function shuf(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function runQ(qs,i,done){
+ if(i>=qs.length)return done();const q=qs[i],next=()=>setTimeout(()=>runQ(qs,i+1,done),1300);
+ if(q.o){show(`<h3>${q.q}</h3><div id="op"></div><p id="fb"></p>`);
+  shuf(q.o.map((t,k)=>[t,k])).forEach(([t,k])=>{const b=document.createElement('button');b.className='o';b.textContent=t;b.onclick=()=>{if(k==q.a){b.classList.add('good');document.querySelectorAll('.o').forEach(x=>x.disabled=true);S.star();$('#fb').textContent='🎉 '+q.f;next()}else{b.classList.add('bad');b.disabled=true;S.bad();$('#fb').textContent='حاول مرة أخرى، أنت قادر! 💪'}};$('#op').append(b)})}
+ else if(q.m){let sel=null,ok=0;show(`<h3>${q.q}</h3><div style="display:flex;gap:10px"><div id="ma" style="flex:1"></div><div id="mb" style="flex:1"></div></div><p id="fb"></p>`);
+  const mk=(box,arr,side)=>shuf(arr.map((t,i)=>[t,i])).forEach(([t,i])=>{const b=document.createElement('button');b.className='o';b.textContent=t;b.onclick=()=>{S.flip();if(side==0){document.querySelectorAll('#ma .o').forEach(x=>x.style.outline='');b.style.outline='4px solid var(--ac)';sel=[i,b]}else if(sel){if(sel[0]==i){sel[1].style.outline='';sel[1].className=b.className='o good';sel[1].disabled=b.disabled=true;S.star();sel=null;if(++ok==q.m.length){$('#fb').textContent='🎉 '+q.f;next()}}else{S.bad();$('#fb').textContent='ليست مطابقة، جرّب مجدداً 💪';sel[1].style.outline='';sel=null}}else toast('اختر من العمود الأول أولاً')};$(box).append(b)});
+  mk('#ma',q.m.map(p=>p[0]),0);mk('#mb',q.m.map(p=>p[1]),1)}
+ else{let a=[];show(`<h3>${q.q}</h3><div id="ans"></div><div id="pool"></div><p id="fb"></p>`);
+  const R=()=>{$('#ans').innerHTML='';$('#pool').innerHTML='';a.forEach(w=>{const b=document.createElement('button');b.className='w';b.textContent=w;b.onclick=()=>{a.splice(a.indexOf(w),1);S.flip();R()};$('#ans').append(b)});
+   pool.filter(w=>!a.includes(w)).forEach(w=>{const b=document.createElement('button');b.className='w';b.textContent=w;b.onclick=()=>{a.push(w);S.flip();R();if(a.length==q.ord.length){if(a.join(' ')==q.ord.join(' ')){S.star();$('#fb').textContent='🎉 '+q.f;document.querySelectorAll('.w').forEach(x=>x.disabled=true);next()}else{S.bad();$('#fb').textContent='الترتيب غير صحيح، جرّب مجدداً 💪';setTimeout(()=>{a=[];R()},900)}}};$('#pool').append(b)})};
+  const pool=shuf(q.ord);R()}}
+function talk(n){msg(n.e+' '+n.nm,n.say,'تابع',()=>runQ(n.qs,0,()=>{n.d=1;stars++;S.star();hud();hide();busy=false;toast('⭐ نجمة جديدة! '+(nps.every(x=>x.d)&&items.every(x=>x.d)?'البوابة مفتوحة الآن ✨':''))}))}
+function end(){busy=true;S.clap();
+ show(`<h1>🏅 أحسنتَ يا مؤرّخ صغير!</h1><div class="cert"><div class="hd">الجمهورية الجزائرية الديمقراطية الشعبية<br>وزارة الثقافة والفنون<br>المكتبة الرئيسية للمطالعة العمومية المجاهد تركي قويدر لولاية غليزان</div><big>شهادة وسام القارئ والمستكشف الصغير</big>تُمنح بكل فخر إلى<br><b id="cn">صديق المكتبة الصغير</b><br>لأنه ساعد في حفظ ذاكرة 11 ديسمبر 1960<br>⭐ ${stars} من ${T} نجمة</div>
+ <input id="nm" maxlength="28" placeholder="اكتب اسمك هنا ✏️">
+ <div class="inf">📅 في 11 ديسمبر 1960 خرج الجزائريون في مدن كثيرة بمظاهرات سلمية يطالبون بالحرية والكرامة والاستقلال.</div>
+ <div class="inf">🤝 الوحدة والتضامن: أمهات ومعلّمون وشباب وأطفال وقفوا معاً فصار صوتهم قوياً.</div>
+ <div class="inf">🌍 في 19 ديسمبر 1960 أقرّت الأمم المتحدة حقّ الشعب الجزائري في تقرير مصيره، ونالت الجزائر استقلالها في 5 جويلية 1962.</div>
+ <p>📚 نصيحة: استعر اليوم من مكتبتك كتاباً تاريخياً أو قصة وطنية، واقرأها مع أسرتك!</p>
+ <button class="b" id="rp">🔄 العب مرة أخرى</button><br><small>شخصيات الحوار من وحي الحكاية لأغراض تعليمية.</small>`);
+ $('#nm').oninput=e=>$('#cn').textContent=e.target.value.trim()||'صديق المكتبة الصغير';
+ $('#rp').onclick=()=>{stars=0;hide();load(0)}}
+function mv(a,b){const x=P.x+a,y=P.y+b;if(x<16||x>784||y<16||y>484)return 0;if(L[lv].ob.some(o=>x>o[0]-14&&x<o[0]+o[2]+14&&y>o[1]-14&&y<o[1]+o[3]+14))return 0;P.x=x;P.y=y;return 1}
+function upd(dt){
+ if(busy)return;const l=L[lv];
+ let dx=(keys.ArrowRight||keys.d||dp.r?1:0)-(keys.ArrowLeft||keys.a||dp.l?1:0),dy=(keys.ArrowDown||keys.s||dp.d?1:0)-(keys.ArrowUp||keys.w||dp.u?1:0);
+ if(dx||dy)tgt=null;else if(tgt){const ex=tgt.x-P.x,ey=tgt.y-P.y,d=Math.hypot(ex,ey);if(d<6)tgt=null;else{dx=ex/d;dy=ey/d}}
+ const m=Math.hypot(dx,dy);mov=0;
+ if(m){const s=175*dt/Math.max(m,1);mov=mv(dx*s,0)|mv(0,dy*s);if(!mov)tgt=null}
+ items.forEach(it=>{if(!it.d&&Math.hypot(it.x-P.x,it.y-P.y)<30){it.d=1;stars++;S.star();S.flip();hud();toast(it.t)}});
+ for(const n of nps)if(!n.d&&Math.hypot(n.x-P.x,n.y-P.y)<48){busy=true;tgt=null;talk(n);return}
+ if(Math.hypot(l.po[0]-P.x,l.po[1]-P.y)<34){if(items.every(x=>x.d)&&nps.every(x=>x.d)){busy=true;S.flip();lv<2?load(lv+1):end()}else if(tm>wt){wt=tm+3;toast('أنجز كل المهام أولاً لتفتح البوابة ✨')}}}
+function flag(x,y){cx.fillStyle='#2f9e44';cx.fillRect(x-18,y-12,18,24);cx.fillStyle='#fff';cx.fillRect(x,y-12,18,24);cx.fillStyle='#e03131';cx.beginPath();cx.arc(x,y,6,0,7);cx.fill();cx.fillStyle='#e03131';cx.fillRect(x-1,y-4,3,3);cx.strokeStyle='#5c3b1e';cx.lineWidth=3;cx.beginPath();cx.moveTo(x-20,y-16);cx.lineTo(x-20,y+24);cx.stroke()}
+function lbl(t,x,y){cx.font='bold 14px Tahoma,Arial';cx.textAlign='center';cx.lineWidth=4;cx.strokeStyle='#2b1d12';cx.strokeText(t,x,y);cx.fillStyle='#fff';cx.fillText(t,x,y)}
+function draw(){
+ const l=L[lv],c=cx;c.clearRect(0,0,800,500);
+ c.fillStyle=['#d9a066','#ecd29a','#f3dfae'][l.bg];c.fillRect(0,0,800,500);
+ c.strokeStyle='rgba(120,80,30,.18)';c.lineWidth=2;
+ for(let y=100;y<500;y+=l.bg?30:40){c.beginPath();c.moveTo(0,y);c.lineTo(800,y);c.stroke()}
+ if(l.bg){for(let x=0;x<800;x+=40)for(let y=110;y<500;y+=60){c.fillStyle='rgba(120,80,30,.12)';c.fillRect(x+((y/60|0)%2)*20,y,20,10)}}
+ l.ob.forEach(o=>{
+  if(!l.bg){c.fillStyle='#7a4a22';c.fillRect(...o);const r=Math.max(1,Math.floor((o[3]-6)/40)),h=(o[3]-6)/r;for(let k=0;k<r;k++)for(let x=o[0]+6,i=0;x<o[0]+o[2]-10;x+=14,i++){c.fillStyle=['#e03131','#1c7ed6','#f59f00','#2f9e44','#9c36b5'][(i+k)%5];c.fillRect(x,o[1]+6+k*h+4,10,h-8)}}
+  else if(l.n.includes('الساحة')&&o[1]==130){c.fillStyle='#8b5a2b';c.fillRect(...o);const q=[[310,140],[405,140],[310,198],[405,198]],cl=['#74c0fc','#8ce99a','#ffd43b','#ffa8a8'],em=['🕊️','🌿','🌅','❤️'];q.forEach((p,i)=>{c.fillStyle=nps[i]&&nps[i].d?cl[i]:'#adb5bd';c.fillRect(p[0],p[1],85,54);c.font='28px serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#000';c.fillText(nps[i]&&nps[i].d?em[i]:'؟',p[0]+42,p[1]+28)});lbl('لوحة الكرامة والحرية',400,278)}
+  else{c.fillStyle='#fffaf0';c.fillRect(...o);c.fillStyle='#d9c9a8';c.fillRect(o[0],o[1],o[2],10);c.strokeStyle='#c9b38a';c.lineWidth=3;c.strokeRect(...o);
+   for(let x=o[0]+30;x<o[0]+o[2]-20;x+=90){c.fillStyle='#1c7ed6';c.fillRect(x,o[1]+o[3]-44,28,44);c.beginPath();c.arc(x+14,o[1]+o[3]-44,14,Math.PI,0);c.fill();if(o[3]>=100){c.fillRect(x+36,o[1]+20,22,26)}}}});
+ if(l.bg){for(let x=0;x<800;x+=40){c.fillStyle=['#2f9e44','#fff','#e03131'][(x/40)%3];c.beginPath();c.moveTo(x,100);c.lineTo(x+40,100);c.lineTo(x+20,124);c.fill()}}
+ c.textAlign='center';c.textBaseline='middle';
+ const act=items.every(x=>x.d)&&nps.every(x=>x.d),po=l.po,p=tm*3;
+ c.fillStyle=act?'rgba(132,94,247,.9)':'rgba(134,142,150,.8)';c.beginPath();c.ellipse(po[0],po[1],24+(act?3*Math.sin(p):0),34,0,0,7);c.fill();
+ c.strokeStyle=act?'#ffd43b':'#dee2e6';c.lineWidth=4;c.beginPath();c.arc(po[0],po[1],16,p,p+4);c.stroke();lbl(l.pl+(act?'':' 🔒'),po[0],po[1]+52);
+ items.forEach(it=>{if(it.d)return;const b=Math.sin(tm*4+it.x)*4;c.fillStyle='rgba(255,230,0,.4)';c.beginPath();c.arc(it.x,it.y,22+3*Math.sin(tm*5),0,7);c.fill();if(it.e=='F')flag(it.x,it.y+b);else{c.font='30px serif';c.fillText(it.e,it.x,it.y+b)}});
+ nps.forEach(n=>{c.fillStyle='rgba(0,0,0,.2)';c.beginPath();c.ellipse(n.x,n.y+22,18,6,0,0,7);c.fill();c.font='36px serif';c.fillText(n.e,n.x,n.y+Math.sin(tm*3+n.x)*2);lbl((n.d?'✅ ':'')+n.nm,n.x,n.y+36)});
+ const by=Math.sin(tm*14)*(mov?3:0);c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(P.x,P.y+18,15,5,0,0,7);c.fill();
+ c.fillStyle='#1971c2';c.beginPath();c.roundRect(P.x-12,P.y-2+by,24,22,6);c.fill();
+ c.fillStyle='#f1c27d';c.beginPath();c.arc(P.x,P.y-10+by,12,0,7);c.fill();
+ c.fillStyle='#e03131';c.beginPath();c.arc(P.x,P.y-14+by,12,Math.PI,0);c.fill();c.fillRect(P.x-14,P.y-15+by,28,4);
+ c.fillStyle='#222';c.fillRect(P.x-5,P.y-9+by,3,3);c.fillRect(P.x+3,P.y-9+by,3,3);
+ if(tgt&&!busy){c.strokeStyle='#e8590c';c.lineWidth=3;c.beginPath();c.arc(tgt.x,tgt.y,8+2*Math.sin(tm*8),0,7);c.stroke()}}
+let last=0;
+function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;tm+=dt;upd(dt);draw();requestAnimationFrame(loop)}
+cv.addEventListener('pointerdown',e=>{ac();const r=cv.getBoundingClientRect();tgt={x:(e.clientX-r.left)*800/r.width,y:(e.clientY-r.top)*500/r.height}});
+addEventListener('keydown',e=>{if(ov.style.display=='flex'&&e.target.id=='nm')return;const k=e.key.length>1?e.key:e.key.toLowerCase();keys[k]=1;if(k.startsWith('Arrow'))e.preventDefault()});
+addEventListener('keyup',e=>{keys[e.key.length>1?e.key:e.key.toLowerCase()]=0});
+document.querySelectorAll('#pad button').forEach(b=>{const d=b.dataset.d;b.addEventListener('pointerdown',e=>{e.preventDefault();ac();dp[d]=1});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>dp[d]=0))});
+show(`<h1>📚 مستكشفو الذاكرة</h1><h3>حكاية 11 ديسمبر 1960</h3><p>وجدتَ كتاباً قديماً في المكتبة… وفجأة فُتحت صفحاته! سافر عبر الزمن، ساعد أهل الحي في مسيرتهم السلمية، واجمع النجوم لتصبح «مؤرّخاً صغيراً».</p><p><small>🎮 الأسهم أو WASD · انقر على المكان لتذهب إليه · أو استعمل الأزرار الكبيرة</small></p><button class="b" id="go">ابدأ المغامرة ▶</button>`);
+$('#go').onclick=()=>{ac();S.flip();hide();load(0)};
+hud();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
